@@ -1,0 +1,26 @@
+.shuttle-hero-scene {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+  background: #f6e7c6;
+  aspect-ratio: 3 / 2;
+}
+.shuttle-hero-scene > .hero-scene-poster,
+.shuttle-hero-scene > .field-guide-flight {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 52% 52%;
+  transform: scale(1.025) translate(var(--print-x, 0%), var(--print-y, 0%));
+  transition: transform 700ms ease-out;
+}
+.shuttle-hero-scene > .field-guide-flight { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .shuttle-hero-scene > .hero-scene-poster { transform: none; transition: none; }
+  .shuttle-hero-scene > .field-guide-flight { display: none; }
+}

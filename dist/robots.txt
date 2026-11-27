@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://lpu-shuttlesync.suryakumar-garikini.chatgpt.site/sitemap.xml
