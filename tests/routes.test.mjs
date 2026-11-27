@@ -15,7 +15,7 @@ test('build emits linked HTML, unique metadata and a complete sitemap', async t 
   await cp(path.join(root, 'src'), path.join(temp, 'src'), { recursive:true });
   const buildInputs = (await readdir(root)).filter(name => name.endsWith('.mjs') || name === 'package.json');
   for (const name of buildInputs) await cp(path.join(root, name), path.join(temp, name));
-  execFileSync(process.execPath, ['build.mjs'], { cwd:temp });
+  execFileSync(process.execPath, ['build.mjs'], { cwd:temp, env:{ ...process.env, SITE_URL:'', VERCEL_PROJECT_PRODUCTION_URL:'campus.example.org', VERCEL_URL:'preview.example.org' } });
   const output = path.join(temp, 'dist');
   const sitemap = await readFile(path.join(output,'sitemap.xml'),'utf8');
   const indexed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
@@ -26,7 +26,8 @@ test('build emits linked HTML, unique metadata and a complete sitemap', async t 
     titles.add(page.match(/<title>([^<]+)<\/title>/)[1]);
     descriptions.add(page.match(/<meta name="description" content="([^"]+)"/)[1]);
     const canonical = new URL(page.match(/<link rel="canonical" href="([^"]+)"/)[1]);
-    assert.equal(canonical.protocol,'https:');
+    assert.equal(canonical.origin,'https://campus.example.org');
+    assert.ok(page.includes('content="https://campus.example.org/share.png"'));
     assert.equal(canonical.pathname, route);
     assert.ok(indexed.includes(canonical.href), 'Missing canonical in sitemap: ' + route);
     const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);

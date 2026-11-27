@@ -62,10 +62,16 @@ For a manual release check, serve `dist/` and open each route directly. Apply an
 
 Measure Lighthouse on the deployed origin if reporting performance or accessibility scores. Source checks and automated tests alone cannot establish WCAG conformance.
 
-## Deployment
+## Deploy to Vercel
+
+In [Vercel’s new project dashboard](https://vercel.com/new), import the existing GitHub repository `suryakumargarikini-a11y/smart_shuttle`. Use the repository root (`./`), retain the settings in `vercel.json`, and select **Deploy**. The production branch is `main`. The build runs `npm run build` and publishes `dist`. No API keys are required.
+
+The build uses the Vercel production domain for canonical URLs, sharing images and the sitemap. To use your own domain, set `SITE_URL` to its full HTTPS origin and redeploy.
+
+## Sites deployment
 
 1. Build the project and serve the exact output locally. Check asset paths and open a deep route directly.
-2. Check the public origin specified in `build.mjs`. Set it to the actual destination for any new host and rebuild so metadata and sitemap entries match.
+2. Check the public origin specified in `build.mjs`. Set SITE_URL to the actual destination for any new host and rebuild so metadata and sitemap entries match.
 3. For Sites, use this project's existing hosting metadata if present. Push the source commit, save a Sites version tied to that commit and deploy that version. Set access to public for this project.
 4. Open the resulting HTTPS URL in a signed-out context. Check the home scene, a deep route, tracker, survey, sitemap and a shared image. Record the verified URLs and release results separately.
 
